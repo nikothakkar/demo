@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="box">
+        <input type="text"><button>ADD</button>
+        <ul></ul>
+
+        <script>
+            let input=document.querySelector("input")
+            let btn=document.querySelector("button")
+
+            btn.addEventListener("click",()=>{
+                if(input.value==""){
+                    return
+                }
+                
+                let list=document.createElement("li")
+                let liststyle = list.style
+
+                liststyle.display="flex"
+                liststyle.justifyContent="space-between"
+                liststyle.alignItems="center"
+                liststyle.padding="10px 20px"
+                liststyle.margin="10px 0"
+                liststyle.width="200px"
+                liststyle.border="1px solid black"
+                liststyle.borderRadius="10px"
+                liststyle.backgroundColor="#478B8D"
+
+                document.getElementsByTagName("ul")[0].append(list)
+
+                list.innerHTML=input.value
+
+                let rmbtn=document.createElement("button")
+                let rmstyle=rmbtn.style
+
+                rmstyle.height="30px"
+                rmstyle.width="30px"
+                rmbtn.textContent="x"
+                rmstyle.backgroundColor="red"
+
+                list.append(rmbtn)
+
+                rmbtn.addEventListener("click",()=>{
+                    list.remove()
+                })
+                input.value=""
+            })
+        </script>
+    </div>
+</body>
+</html>
